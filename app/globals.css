@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg: #fffaf3;
+  --ink: #1f1b2e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  background-image:
+    radial-gradient(circle at 8% 12%, #ffd6e8 0, transparent 28%),
+    radial-gradient(circle at 92% 8%, #d4f1ff 0, transparent 30%),
+    radial-gradient(circle at 85% 88%, #e5dcff 0, transparent 30%),
+    radial-gradient(circle at 10% 90%, #d9ffe6 0, transparent 26%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Chunky "sticker" card used everywhere */
+.sticker {
+  border: 3px solid var(--ink);
+  border-radius: 1.25rem;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sticker-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.rainbow-text {
+  background: linear-gradient(90deg, #ff4f8b, #ff9f1c, #ffd60a, #2ec4b6, #4361ee, #9b5de5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rainbow-bar {
+  background: linear-gradient(90deg, #ff4f8b, #ff9f1c, #ffd60a, #2ec4b6, #4361ee, #9b5de5);
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+.floaty { animation: floaty 4s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(155, 93, 229, 0.6); }
+  100% { box-shadow: 0 0 0 16px rgba(155, 93, 229, 0); }
+}
+.pulse-ring { animation: pulse-ring 1.1s ease-out infinite; }
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.pop-in { animation: pop-in 0.35s ease-out both; }
+
+@keyframes dash {
+  to { stroke-dashoffset: -20; }
+}
+.flow-dash { stroke-dasharray: 6 4; animation: dash 0.8s linear infinite; }
+
+pre code { font-family: var(--font-mono); }
+
+@media print {
+  nav, .no-print { display: none !important; }
+  body { background: white; }
+}
